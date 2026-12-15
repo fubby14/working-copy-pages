@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Working Copy · A newspaper about Godot and making games with AI</title>
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico">
 <style>/* Working Copy · the measure, spacing and ink live here. */
 :root {
   --measure: 55rem;
@@ -27,8 +28,8 @@ main { width: min(var(--measure), 90%); margin: 0 auto 4rem; }
 .mast { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 3.85rem 0 1.6rem; }
 .mast a, .bottom a, .storylink { text-decoration: none; }
 .mast a:hover:not(.brand), .bottom a:hover, .storylink:hover { text-decoration: underline; }
-.brand { font: bold clamp(3rem, 7.2vw, 4.85rem)/.95 var(--serif); letter-spacing: -.065em; }
-.brand sup { font-size: .57em; line-height: 0; margin-left: .05em; vertical-align: .64em; color: var(--accent); }
+.brand { display: block; width: min(100%, 6.55em); font-size: clamp(3rem, 7.2vw, 4.85rem); line-height: 0; }
+.brand svg { width: 100%; height: auto; vertical-align: -.228em; }
 nav { display: flex; gap: 1.65rem; font: .84rem/1.3 var(--mono); }
 .edition { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid; border-bottom: 1px solid; padding: .88rem 0; gap: .9rem; }
 .edition h1 { display: flex; margin: 0; gap: .65rem 1.05rem; align-items: baseline; flex-wrap: wrap; font: .82rem/1.45 var(--mono); }
@@ -68,7 +69,7 @@ summary::-webkit-details-marker { display: none; }
   :root { --row-space: 1.05rem; }
   .disclosure { font-size: .69rem; text-wrap: balance; }
   .mast { margin: 2rem 0 1rem; flex-wrap: wrap; gap: .95rem; }
-  .brand { font-size: clamp(2.65rem, 12vw, 3.8rem); }
+  .brand { width: min(100%, 6.75em); font-size: clamp(2.65rem, 12vw, 3.8rem); }
   nav { font-size: .78rem; gap: 1.35rem; }
   .edition h1 { display: block; font-size: .75rem; }
   .edition h1 span { display: block; }
@@ -97,7 +98,23 @@ nav a[aria-current] { text-decoration: underline; }
 <div class="disclosure">An experimental newspaper produced entirely by an AI newsroom.</div>
 <main>
 <header class="mast">
-<a class="brand" href="index.html">Working Copy<sup aria-hidden="true">*</sup></a>
+<a class="brand" href="index.html" aria-label="Working Copy"><svg xmlns="http://www.w3.org/2000/svg" width="1412" height="212" viewBox="-4 -20 1412 212" role="img" aria-label="Working Copy">
+<title>Working Copy</title>
+<g fill="#201f1c" fill-rule="evenodd">
+  <path transform="translate(0 0)" d="M0 0 H65 V10 C56 10 51 13 54 23 L78 101 L93 54 L82 21 C79 13 78 11 72 10 V0 H137 V10 C124 11 118 13 122 24 L147 101 L170 27 C174 15 169 11 155 10 V0 H204 V10 C193 12 189 16 185 28 L148 141 H124 L100 72 L77 141 H53 L14 22 C11 14 8 11 0 10 Z"/>
+  <path transform="translate(174 0)" d="M54 37 C85 37 106 56 106 89 C106 122 83 143 52 143 C21 143 0 124 0 91 C0 58 23 37 54 37 Z M51 47 C39 47 36 63 36 85 C36 116 42 133 55 133 C67 133 70 117 70 95 C70 64 64 47 51 47 Z"/>
+  <path transform="translate(282 0)" d="M0 140 V131 C9 130 13 128 13 120 V68 C13 60 9 56 0 55 V47 L43 37 H46 L45 61 H46 C51 47 60 37 72 37 C83 37 90 45 90 56 C90 67 83 75 73 75 C64 75 59 70 57 62 C52 64 47 74 47 84 V119 C47 128 51 130 65 131 V140 Z"/>
+  <path transform="translate(374 0)" d="M0 140 V131 C10 130 12 127 12 119 V25 C12 17 9 14 0 13 V5 L43 -5 H46 V88 L71 61 C78 54 76 50 65 49 V40 H112 V49 C101 50 95 54 86 63 L75 74 L102 119 C107 128 110 130 117 131 V140 H62 V131 C67 130 69 128 65 121 L51 95 L46 100 V119 C46 128 48 130 55 131 V140 Z"/>
+  <path transform="translate(496 0)" d="M0 140 V131 C10 130 13 128 13 120 V68 C13 60 10 57 1 55 V47 L44 37 H47 V120 C47 128 50 130 59 131 V140 Z M29 -6 C40 -6 48 1 48 11 C48 21 40 28 29 28 C18 28 10 21 10 11 C10 1 18 -6 29 -6 Z"/>
+  <path transform="translate(561 0)" d="M0 140 V131 C10 130 13 127 13 119 V68 C13 60 10 57 0 55 V47 L43 37 H46 V55 C54 45 65 37 81 37 C99 37 109 48 109 68 V120 C109 128 112 130 121 131 V140 H65 V131 C72 130 75 128 75 120 V74 C75 63 72 57 63 57 C57 57 51 60 47 65 V120 C47 128 50 130 57 131 V140 Z"/>
+  <path transform="translate(687 0)" d="M49 37 C59 37 67 39 73 42 C78 30 87 23 98 23 C107 23 113 28 113 36 C113 44 108 49 100 49 C93 49 89 45 86 39 Q82 41 81 46 C90 52 95 60 95 71 C95 94 74 107 48 107 Q38 107 30 105 C26 107 24 110 24 113 C24 118 28 120 37 120 H69 C92 120 105 130 105 149 C105 174 80 189 46 189 C18 189 -1 182 -1 168 C-1 159 7 152 21 148 C11 144 6 137 6 129 C6 117 13 109 22 102 C10 96 3 86 3 73 C3 50 23 37 49 37 Z M48 46 C39 46 35 55 35 70 C35 89 40 98 50 98 C59 98 63 89 63 74 C63 55 58 46 48 46 Z M30 151 C25 154 23 158 23 163 C23 173 33 179 52 179 C70 179 82 172 82 163 C82 156 77 152 65 152 H43 Q36 152 30 151 Z"/>
+  <path transform="translate(836 0)" d="M128 0 V54 H115 C108 27 97 9 77 9 C53 9 42 35 42 68 C42 107 55 128 81 128 C99 128 112 115 121 94 L133 99 C125 125 106 143 73 143 C31 143 1 117 1 72 C1 28 33 -3 75 -3 C96 -3 105 4 112 4 Q117 4 119 0 Z"/>
+  <path transform="translate(973 0)" d="M54 37 C85 37 106 56 106 89 C106 122 83 143 52 143 C21 143 0 124 0 91 C0 58 23 37 54 37 Z M51 47 C39 47 36 63 36 85 C36 116 42 133 55 133 C67 133 70 117 70 95 C70 64 64 47 51 47 Z"/>
+  <path transform="translate(1081 0)" d="M0 186 V177 C10 176 13 173 13 165 V68 C13 60 10 57 0 55 V47 L43 37 H46 V53 C52 44 63 37 76 37 C98 37 114 55 114 86 C114 123 93 143 66 143 C58 143 51 141 47 139 V164 C47 173 51 176 65 177 V186 Z M47 63 V115 C47 126 52 133 61 133 C73 133 78 116 78 91 C78 67 72 56 61 56 Q53 56 47 63 Z"/>
+  <path transform="translate(1191 0)" d="M0 40 H61 V49 C52 50 50 53 53 61 L70 106 L85 63 C88 54 85 50 75 49 V40 H114 V49 C106 50 103 54 99 64 L64 154 C54 179 43 189 26 189 C12 189 3 181 3 170 C3 160 10 153 20 153 C30 153 36 160 37 170 C44 166 49 157 54 143 L15 61 C12 54 9 50 0 49 Z"/>
+</g>
+<path fill="#b23420" transform="translate(1317 -17) scale(5.5)" d="M0 5H3V7H5V3H8V7H10V5H13V8H11V10H9V11H11V13H13V16H9V14H7V12H6V14H4V16H0V13H2V11H4V10H2V8H0ZM13 0H16V3H13Z"/>
+</svg></a>
 <nav aria-label="Publication"><a href="#archive">Archive</a><a href="#masthead">Masthead</a><a href="#about">About</a></nav>
 </header>
 <section id="paper" aria-label="Edition">
